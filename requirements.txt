@@ -1,0 +1,14 @@
+# Versions under which the committed results were produced.
+# Python 3.13.18
+#
+# Both model families are library estimators whose internals a seed does not
+# fix, so results are reproducible only under these versions.
+
+numpy==2.4.6
+scipy==1.16.3
+pandas==2.2.3
+scikit-learn==1.6.1
+joblib==1.6.0
+matplotlib==3.10.0
+opfunu==1.0.1
+pyarrow>=15.0.0
