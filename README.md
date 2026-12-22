@@ -1,7 +1,8 @@
-# Trajectory-Based Risk Prediction in Population Metaheuristics
+# Trajectory-Based Prediction of Poor Outcomes in Population Metaheuristics
 
-Code and figures for the paper *Trajectory-Based Risk Prediction in Population
-Metaheuristics: Mechanism-Matched Controls Overturn an Apparent Timing Effect*.
+Code and figures for the paper *Trajectory-Based Prediction of Poor Outcomes in
+Population Metaheuristics: Evaluating Learned Triggers Against Progressively Matched
+Controls*.
 
 ## What this study does
 
@@ -23,6 +24,7 @@ disappears. A two-line stagnation counter performs indistinguishably.
 | Diagnosis, external CEC2017 suite | AUROC **0.794** |
 | Intervention vs budget-matched baseline (29 problems) | **−0.0146**, better on 25 of 29, *p* = 0.000003 |
 | Learned timing vs random timing (29 problems) | **−0.0050**, better on 16 of 29, *p* = 0.2383 |
+| Learned vs random timing, count and strengths exactly matched | **−0.0008**, smallest adjusted permutation *p* = 0.8086 |
 | Learned controller vs fixed stagnation rule | indistinguishable (+0.0008, adjusted *p* = 0.9487) |
 
 Negative values favour the intervention; the outcome measure is normalized gap,
@@ -87,21 +89,21 @@ without re-running anything.
 ```
 full_framework.ipynb   the complete study, both parts, with outputs
 requirements.txt       pinned versions the committed results were produced under
-figures/               the nine figures as they appear in the paper
+figures/               the seven figures as they appear in the paper
 ```
 
 ## Data
 
 CICIDS2017 is publicly available from its original distributors and is not
 redistributed here. The benchmark functions are standard. The CEC2017 suite is used
-through `opfunu` 1.0.1; its stated optima were verified against the published values
-for all twenty-nine functions at thirty dimensions before use, each matching to
-machine precision.
+through `opfunu` 1.0.1. Before use, all twenty-nine functions (F1 to F29) were checked
+at thirty dimensions at the stated optimum and at 226 further points each, 6,583
+evaluations in all, with no discrepancies.
 
 ## Results data
 
 The run-level results are archived separately (see the Data Availability statement
-in the paper) as 46 Parquet files, one per arm, keyed by problem, dimension,
+in the paper) as Parquet files, one per arm, keyed by problem, dimension,
 optimizer and seed. With them the statistics in the paper can be recomputed in
 minutes; without them the notebook regenerates everything from scratch, which takes
 on the order of 100 CPU hours.
