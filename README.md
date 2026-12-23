@@ -1,8 +1,8 @@
-#Trajectory-Based Prediction of Poor Outcomes in Population Metaheuristics
+Trajectory-Based Prediction of Poor Outcomes in Population Metaheuristics
 
 Code and figures for the paper Trajectory-Based Prediction of Poor Outcomes in Population Metaheuristics: Evaluating Learned Triggers Against Progressively Matched Controls.
 
-#What this study does
+What this study does
 
 A calibrated classifier reads a running optimizer's own trajectory and estimates the risk that the run will end in a poor solution. When the estimated risk crosses a committed threshold of 0.229, a corrective mechanism fires. The question the paper asks is not whether that pipeline works, but whether the learned trigger is what makes it work.
 
